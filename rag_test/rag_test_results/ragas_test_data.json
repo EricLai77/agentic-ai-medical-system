@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Scenario: 12 patients in ATS 2 are waiting for 45 minutes. Current Doctor count is 1. Identify the bottleneck and cite the rule.",
+    "ground_truth": "Bottleneck: BN4. Based on Operations_Flow.txt (# CRITICAL DIAGNOSTIC RULES), if Doctor Wait Time > 10m and ATS 2 patients > 0, it is labeled BN4 (Initial Assessment Delay)."
+  },
+  {
+    "question": "Scenario: Imaging Turnaround Time (TAT) is 120 minutes. Current patients are waiting for CT results. Identify the bottleneck and specific action.",
+    "ground_truth": "Bottleneck: BN2. Based on Operations_Flow.txt, Imaging TAT > 60m triggers BN2. The required action is [Imaging_Expedite: -30min]."
+  },
+  {
+    "question": "Scenario: 5 patients have completed treatment but the Inpatient Ward Bed availability is 0. Identify the bottleneck.",
+    "ground_truth": "Bottleneck: BN1 (Exit Block). Based on Operations_Flow.txt (# 4. CRITICAL BOTTLENECK ANALYSIS), this occurs when admitted patients are stuck in ED due to lack of ward beds."
+  },
+  {
+    "question": "What are the mandatory mitigation measures for BN1 according to the policy?",
+    "ground_truth": "Mitigation for BN1 includes: 1. [Inpatient_Bed: +1], 2. Activate Full Capacity Protocol (FCP) per Viccellio et al. (2009), 3. Coordinate Early Discharge (Discharge by Noon)."
+  },
+  {
+    "question": "For BN4, what is the 'RAT_Protocol' and which literature supports it?",
+    "ground_truth": "RAT (Rapid Assessment and Treatment) involves a Doctor-at-Triage to initiate orders early. Supported by Holroyd et al. (2007) in the Canadian Journal of Emergency Medicine."
+  },
+  {
+    "question": "Scenario: 20 patients arrived simultaneously (ATS 3-5), creating a surge. Which bottleneck is this and how to manage it?",
+    "ground_truth": "Bottleneck: BN5 (Resource Contention). Manage via Fast_Track_Streaming (diverting ATS 4-5) and activating Surge_Trigger_Level (1-4) per NZ Ministry of Health guidelines."
+  },
+  {
+    "question": "What is the maximum waiting time for ATS 2 according to clinical standards?",
+    "ground_truth": "Maximum waiting time for ATS 2 is 10 minutes with a performance threshold of 80%, as defined in ATS_Policy.txt (Section 4)."
+  },
+  {
+    "question": "Scenario: Doctor Wait Time is 8 minutes, ATS 2 patients are present. Is there a BN4 bottleneck?",
+    "ground_truth": "No bottleneck identified. BN4 requires Doctor Wait Time to exceed 10 minutes. Current wait is within the 10-minute threshold."
+  },
+  {
+    "question": "How should the hospital handle Specialist Consult Delays (BN3)?",
+    "ground_truth": "Bottleneck: BN3. Based on Operations_Flow.txt, mitigation measures include: (1) Enforce a mandatory 60-minute response time for on-call specialists, (2) Use Direct Admission pathways via Surgical/Medical Assessment Units (SAU/MAU) to bypass the ED for specific referrals, and (3) Implement Tele-Consult for initial specialist screening to reduce travel time."
+  }
+]

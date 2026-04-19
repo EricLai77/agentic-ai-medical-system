@@ -1,0 +1,15 @@
+[
+  {
+    "question": "Scenario: 12 patients in ATS 2 are waiting for 45 minutes. Current Doctor count is 1. Identify the bottleneck and cite the rule.",
+    "ground_truth": "Bottleneck: BN4. Based on Operations_Flow.txt (# CRITICAL DIAGNOSTIC RULES), if Doctor Wait Time > 10m and ATS 2 patients > 0, it is labeled BN4 (Initial Assessment Delay)."
+  },
+  {
+    "question": "Scenario: 20 patients arrived simultaneously (ATS 3-5), creating a surge. Which bottleneck is this and how to manage it?",
+    "ground_truth": "Bottleneck: BN5 (Resource Contention). Based on Operations_Flow.txt, manage via Fast_Track_Streaming (diverting ATS 4-5) and activating Surge_Trigger_Level (1-4) per NZ Ministry of Health guidelines."
+  },
+  {
+    "question": "Scenario: Doctor Wait Time is 8 minutes, ATS 2 patients are present. Is there a BN4 bottleneck?",
+    "ground_truth": "No bottleneck identified. Based on Operations_Flow.txt, BN4 requires Doctor Wait Time to exceed 10 minutes. Current wait is within the 10-minute threshold."
+  }
+  
+]
